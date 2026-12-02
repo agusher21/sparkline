@@ -54,6 +54,8 @@ function coverShot() {
   for (let i = 0; i < 5; i += 1) {
     spawnTracer(field, spark.x + 20 + i * 46, spark.y - 12 - i * 12, -0.34, 980);
   }
+  spawnShot(field, spark.x + 34, spark.y - 26, Math.PI * 0.55, 230);
+  spawnShot(field, spark.x - 30, spark.y + 34, -Math.PI * 0.35, 230);
   spawnShot(field, 900, 250, Math.PI * 0.82, 230);
   spawnShot(field, 1010, 470, Math.PI * 0.94, 230);
   spawnShot(field, 330, 300, -0.2, 230);
@@ -149,7 +151,7 @@ function overShot() {
   spark.y = 380;
   const enemies = [enemyAt('brute', 900, 300, { angle: 0.2, hp: 9, maxHp: 17 })];
   return {
-    state: baseState({ mode: 'over', spark, enemies, field: createField(), score: 46850, best: 52100, wave: 9, combo: 0 }),
+    state: baseState({ mode: 'over', spark, enemies, field: createField(), score: 46850, best: 52100, wave: 9, combo: 0, lastHitBy: 'lancer', kills: 214, grazes: 96 }),
     enemies,
     field: createField(),
     spark,

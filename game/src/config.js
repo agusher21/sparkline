@@ -41,11 +41,11 @@ export const SURGE = {
   max: 100,
   grazeRadius: 30,
   grazeGain: 34,
-  killGain: 5,
+  killGain: 2,
   cost: 40,
   radius: 168,
   damage: 3,
-  killsPerEnemy: 60,
+  killsPerEnemy: 80,
   perBullet: 12,
 };
 

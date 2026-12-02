@@ -175,8 +175,16 @@ export function drawGameOver(ctx, state) {
   text(ctx, 'GAME OVER', VIEW.width / 2, y + 74, 54, '#ff8fb4', '700', UI, 'center');
   text(ctx, 'FINAL SCORE', VIEW.width / 2, y + 128, 16, COLOURS.dim, '700', UI, 'center');
   text(ctx, pad(state.score), VIEW.width / 2, y + 196, 62, COLOURS.score, '700', NUM, 'center');
-  text(ctx, `WAVE REACHED  ${pad(state.wave, 2)}`, VIEW.width / 2, y + 240, 22, '#baf9ff', '700', UI, 'center');
-  text(ctx, `BEST  ${pad(state.best)}`, VIEW.width / 2, y + 272, 18, COLOURS.faint, '700', NUM, 'center');
+  text(ctx, `WAVE REACHED  ${pad(state.wave, 2)}`, VIEW.width / 2, y + 236, 22, '#baf9ff', '700', UI, 'center');
+  const cause = {
+    shot: 'LOST THE LAST SHIELD TO A SHOT THAT CLOSED IN',
+    lancer: 'LOST THE LAST SHIELD TO A LANCER RUN',
+    mote: 'LOST THE LAST SHIELD TO A MOTE THAT REACHED YOU',
+    splitter: 'LOST THE LAST SHIELD TO A SPLITTER',
+    brute: 'LOST THE LAST SHIELD TO A BRUTE',
+  }[state.lastHitBy] ?? 'ALL SHIELDS SPENT';
+  text(ctx, cause, VIEW.width / 2, y + 266, 15, '#ff9ec6', '700', UI, 'center');
+  text(ctx, `KILLS ${pad(state.kills, 3)}   GRAZES ${pad(state.grazes, 3)}   BEST ${pad(state.best)}`, VIEW.width / 2, y + 296, 16, COLOURS.faint, '700', NUM, 'center');
   const pulse = 0.6 + Math.sin(state.t * 4) * 0.4;
   ctx.globalAlpha = pulse;
   text(ctx, 'PRESS R OR CLICK TO RETRY', VIEW.width / 2, y + 336, 22, '#ffd977', '700', UI, 'center');

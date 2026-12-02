@@ -50,6 +50,7 @@ export const state = {
   kills: 0,
   grazes: 0,
   overReason: '',
+  lastHitBy: '',
 };
 
 function startRun() {
@@ -270,6 +271,7 @@ function updatePlaying(dt) {
   const incoming = shotHit(state.field, spark);
   const body = bodyHit(state.enemies, spark);
   if ((incoming || body) && spark.invuln <= 0) {
+    state.lastHitBy = body ? body.kind : incoming ? 'shot' : '';
     const hit = hurtSpark(spark);
     if (hit) {
       addShake(12, 0.4);
